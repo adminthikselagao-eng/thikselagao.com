@@ -6,7 +6,7 @@ const path = require('path');
 const multer = require('multer');
 require('dotenv').config();
 
-const { initializeDatabase } = require('./database');
+const { initializeDatabase, getDbSync } = require('./database');
 
 const app = express();
 const server = http.createServer(app);
