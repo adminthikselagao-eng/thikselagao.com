@@ -1,0 +1,4 @@
+node_modules/
+procuretrack.db
+uploads/
+.env
