@@ -68,6 +68,13 @@ io.on('connection', (socket) => {
 // Start
 async function start() {
   await initializeDatabase();
+  // Auto-seed if database is empty (first deploy)
+  const db = getDbSync();
+  const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get();
+  if (userCount.count === 0) {
+    console.log('Empty database detected, running seed...');
+    await require('./seed')();
+  }
   const PORT = process.env.PORT || 5000;
   server.listen(PORT, () => {
     console.log(`ProcureTrack running at http://localhost:${PORT}`);

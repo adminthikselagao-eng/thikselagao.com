@@ -175,7 +175,10 @@ async function seed() {
   console.log('  Seller 4: contact@electrapower.com / seller123');
   console.log('  Seller 5: sales@interiorcraft.in / seller123');
 
-  process.exit(0);
+  if (require.main === module) process.exit(0);
 }
 
-seed().catch(err => { console.error('Seed failed:', err); process.exit(1); });
+if (require.main === module) {
+  seed().catch(err => { console.error('Seed failed:', err); process.exit(1); });
+}
+module.exports = seed;
