@@ -68,11 +68,11 @@ io.on('connection', (socket) => {
 // Start
 async function start() {
   await initializeDatabase();
-  // Auto-seed if database is empty (first deploy)
+  // Auto-seed if database is empty or FORCE_SEED is set
   const db = getDbSync();
   const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get();
-  if (userCount.count === 0) {
-    console.log('Empty database detected, running seed...');
+  if (userCount.count === 0 || process.env.FORCE_SEED === '1') {
+    console.log('Running seed...');
     await require('./seed')();
   }
   const PORT = process.env.PORT || 5000;
